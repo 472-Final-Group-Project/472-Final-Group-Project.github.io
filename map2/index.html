@@ -7,11 +7,11 @@
   <meta name='viewport' content='width=device-width, initial-scale=1'>
 
   <!-- MapLibre GL JS -->
-  <link href='
-  <script src='
+  <link href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css' rel='stylesheet'>
+  <script src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'></script>
 
   <!-- Turf.js -->
-  <script src='
+  <script src='https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js'></script>
 
   <style>
     html, body {
@@ -69,3 +69,40 @@
 
 <body>
     <div id='map'></div>
+    <div id='panel'>
+      <div id='title'>
+        Data Center Concentration in the United States
+      </div>
+
+      <label for='variable'>Mapping variable:</label>
+
+      <select id='varible'>
+        <option value='count'>Number of data centers</option>
+        <option value='capacity'>Total power capacoty (MW)</option>
+      </select>
+
+    </div>
+
+    <div id='legend'>
+      <b>Legend</b>
+    <div>
+
+    <script>
+      const DC_FILE = 'data-centres.geojson';
+      const TRACTS_FILE = 'tracts.geojson';
+      const CAPACITY_FIELD = 'SELECTED_POWER_CAPACITY_MW';
+      const map = new maplibregl.Map({
+        container: 'map',
+        style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+        center: [-98, 39],
+        zoom: 3.5,
+      });
+
+    map.addControl(new maplibregl.NavigationControl());
+
+  </script>
+
+</body>
+</head> 
+
+
