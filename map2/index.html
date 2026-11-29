@@ -1,1 +1,71 @@
+<!DOCTYPE html>
+<html lang='en'>
 
+<head>
+  <meta chartset='utf-8>
+  <title>Data Cebter Cartogram</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+  <!-- MapLibre GL JS -->
+  <link href='
+  <script src='
+
+  <!-- Turf.js -->
+  <script src='
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: Arial, sana-serif;
+    }
+
+    #map {
+      position:absolute;
+      inset: 0;
+    }
+
+    #panel {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      max-width: 280px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    #title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    #description {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12 px;
+    }
+
+    #variable {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+    }
+
+    #legend {
+      position: absolute;
+      bottom: 24px;
+      right: 12 px;
+      background: white;
+      padding: 12 px;
+      border-radius: 6px;
+      font-size: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    </style>
+</head>
+
+<body>
+    <div id='map'></div>
