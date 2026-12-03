@@ -6,6 +6,8 @@ Folder layout it expects (set DATA_DIR below or run from that folder):
   aterio_ghosts_plants.csv, ACSDP5Y2024_DP02-Data.csv, ACSDP5Y2024_DP03-Data.csv,
   ACSDP5Y2024_DP05-Data.csv, cb_2025_us_tract_500k.shp/.dbf
 Writes ./data/*.geojson and ./data/stats.json
+
+Running this script locally from the computer, then upload the output into github
 """
 import os, json, struct
 import numpy as np, pandas as pd
