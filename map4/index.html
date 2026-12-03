@@ -179,7 +179,7 @@ Promise.all([J('points'),J('regions'),J('cartogram'),J('tracts_exposed'),J('stat
   buildUI(); scroller = scrollama(); setupScroll();
 }).catch(e=>{console.error(e);showErr('Data failed to load: '+e.message+'. Serve this folder with a web server, or use index_standalone.html.')});
 
-// ---------- helpers
+// helpers
 const OPT = ['tr-fill','tr-line','reg-fill','reg-line','car-fill','buf-r3','buf-r2','buf-r1'];
 function layers(on=[]){OPT.filter(l=>map.getLayer(l)).forEach(l=>map.setLayoutProperty(l,'visibility',on.includes(l)?'visible':'none'));
   ['buf-r1','buf-r2','buf-r3'].forEach(l=>{if(map.getLayer(l)&&on.includes(l)&&!zones[l.slice(4)])map.setLayoutProperty(l,'visibility','none')})}
