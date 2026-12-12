@@ -134,9 +134,13 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <div class="panel" data-s="instab">
 <h2>Parameter test: same data, three different maps</h2>
 <p>Only one number changes here: how close two sites must be to count as neighbours. Click the three settings.</p>
+<p>Explore how different parameter settings influence the spatial groupings produced by DBSCAN. The first two scenarios vary the neighbourhood distance while maintaining the same minimum number of sites. The third scenario demonstrates a more extreme combination of a larger neighbourhood distance and a lower minimum number of sites.‹/p>
 <div class="btns" id="dbBtns" role="group" aria-label="DBSCAN neighbour distance"></div>
 <div class="stats" id="instab"></div>
 <p>With a tiny distance most sites become noise. With a huge one the whole country collapses into a few mega-clusters. Reasonable-looking settings disagree a lot. Kopczewska (2025) reports similarity between DBSCAN runs of only about 0.44 to 0.67 under moderate parameter changes.</p>
+<h3>Methodological sensitivity and spatial interpretation</h3>
+<p>One more interesting observation from this comparison is that the number of clusters alone does not necessarily reflect how differently the same geographical distribution has been represented. Increasing the neighbourhood distance from 1 km to 8 km increases the number of clusters only slightly, from 80 to 85. However, the proportion of data centers classified as noise decreases from approximately 56% to 28%. Despite producing a similar number of clusters, the two settings differ considerably in terms of which facilities are included in the analysis.‹/p>
+<p>This raises a broader question about the preceived objectivity of algorithmic approaches to spatial analysis. While DESCAN removes the need Tor an analyst to manually delineate geographical regions, it does not eliminate subjective decision-making. Instead, these decisions are transferred to the selection of parameters that determin what constitutes spatial proximity and sufficient concentration.</p>
 </div>
 
 <div class="panel" data-s="carto">
@@ -155,6 +159,13 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <p id="demoNote"></p>
 <p class="def"><b>Why medians and tracts:</b> a few very rich or very poor tracts would drag an average around, so we use the median of each group of host tracts, with each tract counted once. We compare with the median U.S. tract so the comparison is like for like.</p>
 <p class="k">Medians of unique host tracts, ACS 2024 5-year. Rows marked &ldquo;outside&rdquo; are tracts of sites the method left out.</p>
+<h3>Defining a host community</h3>
+<p>The demographic comparisons presented here are influenced by how we define a community associated with data center development. Although the geographical locations of the facilities remain unchanged across the different clustering approaches, the selection of facilities, and consequently the selection of census tracts, varies. A difference in demographic characteristics between methods does not necessarily indicate a change in the underlying geographical distribution of data centers. It reflects a change in which communities are represented in the analysis.</p>
+<p>This relates to a broader concern in quantitative geography known as the Modifiable Areal Unit Problem (MAUP), which describes how spatial aggregation and the delineation of geographical units can influence analytical outcomes. Although the census tract boundaries themselves remain fixed in this analysis, the different clustering methods change which tracts are selected and grouped together. Our comparison therefore illustrates a related problem of spatial selection and aggregation.</p>
+<h3>Whose characteristics are being represented?</h3>
+<p>Each census tract is counted only once when calculating the median demographic characteristics of host communities, regardless of how many people live there, how many data centres it contains, or how large those facilities are. This gives every host tract the same weight in the analysis instead of letting denser areas or places with many data centres dominate the results. The figures that emerge therefore describe a typical host tract rather than a typical person living near a data centre.</p>
+<p>There is also the problem of the ecological fallacy. Characteristics measured at the tract level cannot be assumed to apply to the individuals who live there. A data centre sitting inside a lower-income tract does not mean the people living closest to it are themselves lower-income. Likewise, a tract with a high share of non-white residents does not tell us the demographics of those who actually experience any environmental effects.</p>
+<p>These comparisons are best read as a look at the socioeconomic profile of host neighbourhoods, not as evidence that particular individuals face disproportionate exposure or that environmental injustice is occurring. Establishing that would require finer data on where people live, what environmental conditions they actually face, and how data centre development unfolds in practice.</p>
 </div>
 
 <div class="panel" data-s="noise">
@@ -173,6 +184,15 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <p id="expoText"></p>
 <p class="def"><b>Environmental justice</b> asks whether some groups carry a bigger share of environmental burdens than others. These numbers compare people inside the zones with the national average.</p>
 <p class="k">Screening estimate: circles are not a sound model of noise, and people are assumed evenly spread within each tract.</p>
+<h3>Estimating population within the exposure zones</h3>
+<p>The earlier analysis identified communities by looking at the census tracts that contain data centres. The buffer approach works differently: it lets us count people who live outside those tract boundaries. Noise and other disturbances do not stop at census lines, so someone in a neighbouring tract can easily live closer to a facility than many people inside the host tract.</p>
+<p>Counting the population inside the buffers is not straightforward. Demographic numbers are only available for whole tracts, but the buffers often cover just part of a tract. We therefore use an area-weighted method: we assign a share of the tract's population based on how much of the tract the buffer covers.</p>
+<p>This is areal interpolation. It assumes people are spread evenly across the tract. That assumption is often unrealistic. Populations are rarely uniform, and the problem is sharper around data centres, which frequently sit in areas that also include industrial, commercial, or other non-residential land.</p>
+<p>A buffer can cover a large portion of a tract yet mostly run across factories or empty lots. In that case the uniform-distribution assumption will overestimate how many residents fall inside the buffer. The reverse is also possible. If housing is clustered in the part of the tract the buffer covers, the method will undercount the people who may be affected.</p>
+<h3>Proximity does not necessarily indicate exposure</h3>
+<p>It is also important to distinguish geographical proximity from actual environmental exposure. Living near a data centre is not the same as being exposed to its environmental effects. Someone inside a hypothetical noise zone is not automatically hearing a certain level of noise for a certain length of time. People just outside the zone boundaries are not automatically free of its effects either.</p>
+<p>The numbers here are therefore best treated as a first-pass screen of populations that might be affected. They are useful for pointing to places that may need closer study. They are not measurements of actual exposure or of health impacts.</p>
+<p>Future research could efine the estimates with dasymetric mapping, using building footprints, land-use data, or finer-grained population figures to show more accurately where people actually live inside each tract.</p>
 </div>
 
 <div class="pager"><button id="prev">&larr; Previous</button><span class="k" id="pos"></span><button id="next">Next &rarr;</button></div>
