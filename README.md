@@ -11,7 +11,4 @@ Every dot is one U.S. data center site from the Aterio database (7,234 sites, 2,
 AI Acknowledgement : We use AI to give us definition and translation to our language for each features in Javascript. Moreover, AI also being used to help translating the document to make it easier to understand for the author.
 
 ## Maps:
-- https://472-final-group-project.github.io/reference_map_fuel/
-- https://472-final-group-project.github.io/reference_egrid_fuel/
-- https://472-final-group-project.github.io/reference_cartogram/
 - https://472-final-group-project.github.io/map4/index.html
