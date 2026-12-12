@@ -72,7 +72,7 @@ footer{padding:26px 0 40px;font-size:15px;color:var(--mut)}
 </head>
 <body>
 <header class="top"><div class="wrap"><b>Mapping data centers</b>
-<nav aria-label="Page sections"><a href="#viewer">Map</a><a href="#counties">Top counties</a><a href="#why">Why these choices</a><a href="#method">Method</a><a href="#data">Data and limits</a><a href="#conclusion">Conclusion</a></nav></div></header>
+<nav aria-label="Page sections"><a href="#viewer">Map</a><a href="#counties">Top counties</a><a href="#why">Why these choices</a><a href="#method">Method</a><a href="#data">Data and limits</a><a href="#conclusion">Conclusion</a><a href="#ai-process">AI Usage</a></nav></div></header>
 <section class="wrap intro">
 <h1>Mapping data centers</h1>
 <p class="sub">How the way we draw a boundary changes who we say lives next door</p>
@@ -97,17 +97,31 @@ footer{padding:26px 0 40px;font-size:15px;color:var(--mut)}
 <p class="k"><span id="capNote"></span> Fuel is that of the closest matched plant, not a confirmed supply contract. Symbols are capped in size for the very largest sites.</p>
 <h3>Distribution of data centre capacity</h3>
 <figure style="margin:20px 0;">
-<img src="Capcity.png" alt="Distribution of reported data centre capacity on a logarithmic scale" style="width:100%;height:auto;border-radius:6px;">
+<img src="Capcity.png" alt="Distribution of reported data centre capacity on a logarithmic scale" style="width:75%;height:auto;border-radius:6px;">
 <figcaption>Distribution of reported power capacity across 3,008 of the 4,399 facilities in the updated dataset.</figcaption>
 </figure>
 <p>The distribution of data centre capacity is highly uneven, with many relatively small facilities and a small number of exceptionally large ones. This distinction is important when interpreting spatial concentrations of data centres. A region with many facilities does not necessarily result in having a greater combined power capacity than a region with fewer but larger facilities. Counting sites and measuring their total capacity can therefore produce quite different representations of the same geographical distribution.</p>
 <h3>Geographical association with energy infrastructure</h3>
 <figure style="margin:20px 0;">
-<img src="Nearest.png" alt="Active data centres matched with nearby power plants by fuel type" style="width:100%;height:auto;border-radius:6px;">
+<img src="Nearest.png" alt="Active data centres matched with nearby power plants by fuel type" style="width:75%;height:auto;border-radius:6px;">
 <figcaption>Fuel types of nearby power plants matched to active data centres. Values represent facility counts rather than actual electricity consumption.</figcaption>
 </figure>
 <p>Natural gas accounts for the largest number of power plant matches, followed by solar energy and oil. However, these figures represent the number of facilities rather than their electricity consumption. A small data centre and a much larger facility contribute equally to the graph, despite potentially exhibiting great difference in energy requirements. The results should therefore be interpreted as a geographical association with nearby energy infrastructure, rather than the actual energy mix of data centres.</p>
+
+<figure style="margin:20px 0;">
+<img src="active-dc.png" alt="Active data centres and communities" style="width:75%;height:auto;border-radius:6px;">
+<figcaption>Each row compares two groups: gray dot shows the middle value across all 3,160 census tracts in the project data and orange dot shows the middle value across the 921 tracts with at least one active data centre.</figcaption>
+</figure>
+<p>It seems that neighbourhoods with data centres are richer than the US average ($88,000 versus $77,000 household income, more college graduates and slightly less poverty), yet they also have far more residents who are people of colour (48% vs. 35%). The burden isn't falling on the poorest places but on affluent places with larger minority populations. This means that race, not income, is the meaningful difference. </p>
+
+<figure style="margin:20px 0;">
+<img src="people-noise.png" alt="Active data centres and buffer noise" style="width:75%;height:auto;border-radius:6px;">
+</figure>
+<p>This chart counts the people who live close to a working data centre. Around every site the project draws two rings. A small one about 120 metres out, and a bigger one that reaches roughly a quarter to a full mile depending on how large the site is, then counts who lives inside each band. There are about 29,500 people right up against a site, 323,000 in the middle band, and 673,000 out in the wider ring across 455 neighbourhoods. In the US as a whole, 35% of residents are people of colour, in the innermost band it's 57%, dropping to 54% in the middle and 51% in the outer ring. This means that the closer you live to a data centre, the more likely the affected people would be of colour. The pattern slopes steadily rather than being a fluke of one zone. The same chart also shows these are not poor neighbourhoods. Household income near a data centre runs well above the national median. The blue dotted line represents the US median across all 3,160 tracts in the extract.
+</p>
+  
 </div>
+
 
 <div class="panel" data-s="alley">
 <h2>Data Center Alley</h2>
@@ -279,8 +293,8 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 
 <section class="block" id="ai-process"><div class="wrap">
 <h2>AI Chart Logic and Process</h2>
-<h3>Why these six graphs?</h3>
-<p>Each one answers a different question. The first two show which counties have the most data-centre capacity and how many sites those counties have. A county can rank high in capacity even if it only has a few large sites. The third graph shows what kinds of power plants are near the sites. The fourth looks at my main question which is how do neighbourhoods with data centres compare with other neighbourhoods in the dataset? The fifth estimates how many people live close to the sites and describes those communities. The last graph shows how much sites vary in size. That helps explain why an estimate was used when capacity was missing and why I drew larger circles around larger sites.</p>
+<h3>Why these graphs?</h3>
+<p>Each one answers a different part of the question that put together help shine light into the bigger idea. Counties can rank high in capacity even if they only have a few large sites, different kinds of power plants are connected to different data center sites. How do neighbourhoods with data centres compare with other neighbourhoods in the dataset? How many people live close to the data center sites, and who are they?</p>
 <h3>Graphs left out and why</h3>
 <p>A timeline was left out as the data didn’t give reliable dates for when sites opened.There also wasn’t water-use data or enough information about fans, buildings, and nearby land to map noise levels. Instead, circles were drawn to show how close people live to each site. A county capacity map was skipped as a few very large sites made most counties look the same colour. For fuel types, bars made it easier to compare site counts. A graph comparing poverty and capacity was also left out as there was little connection between the two in this dataset.</p>
 <h3>How graphs were made</h3>
