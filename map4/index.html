@@ -72,8 +72,7 @@ footer{padding:26px 0 40px;font-size:15px;color:var(--mut)}
 </head>
 <body>
 <header class="top"><div class="wrap"><b>Mapping data centers</b>
-<nav aria-label="Page sections"><a href="#viewer">Map</a><a href="#counties">Top counties</a><a href="#why">Why these choices</a><a href="#method">Method</a><a href="#data">Data and limits</a></nav></div></header>
-
+<nav aria-label="Page sections"><a href="#viewer">Map</a><a href="#counties">Top counties</a><a href="#why">Why these choices</a><a href="#method">Method</a><a href="#data">Data and limits</a><a href="#conclusion">Conclusion</a></nav></div></header>
 <section class="wrap intro">
 <h1>Mapping data centers</h1>
 <p class="sub">How the way we draw a boundary changes who we say lives next door</p>
@@ -241,6 +240,7 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <h3>Missing data and capacity estimation</h3>
 <p>One limitation is the incomplete information on the power capacity of individual data centres. Median imputation lets us keep these facilities in the analysis, but it also flattens the variability of the dataset. In practice, some of the facilities with missing values may be much larger or much smaller than the value we assigned them.</p>
 <p>That uncertainty feeds into several parts of the work: the proportional symbols, the Dorling cartogram, the ranking of counties by total capacity, and the estimation of noise zones. A single choice made while preparing the data can therefore shape multiple results. The issue is especially sharp for the noise zones, where an estimated capacity is used to generate another estimated value—the geographical extent of potential exposure.</p>
+<p class="k" id="lim_cap"></p>
 <h3>Geographical proximity and electricity supply</h3>
 <p>The fuel type linked to each data centre is based on its nearest matched power plant. Electricity supply, however, does not necessarily follow simple geographical proximity. A data centre may draw power from several sources through interconnected grids or through contracts with providers located elsewhere.</p>
 <p>The fuel distribution shown on the map is therefore better read as a geographical association between data centres and nearby energy infrastructure than as a record of their actual energy use. Assessing the emissions that can be directly attributed to individual facilities would require more detailed information on electricity procurement and grid connections.</p>
