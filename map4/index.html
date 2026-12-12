@@ -236,6 +236,22 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <dt>Code</dt><dd>Every step, with comments explaining each choice, is in build_data.py.</dd>
 </dl></div></section>
 
+<section class="block" id="data"><div class="wrap">
+<h2>Data limitations and methodological uncertainty</h2>
+<h3>Missing data and capacity estimation</h3>
+<p>One limitation is the incomplete information on the power capacity of individual data centres. Median imputation lets us keep these facilities in the analysis, but it also flattens the variability of the dataset. In practice, some of the facilities with missing values may be much larger or much smaller than the value we assigned them.</p>
+<p>That uncertainty feeds into several parts of the work: the proportional symbols, the Dorling cartogram, the ranking of counties by total capacity, and the estimation of noise zones. A single choice made while preparing the data can therefore shape multiple results. The issue is especially sharp for the noise zones, where an estimated capacity is used to generate another estimated value—the geographical extent of potential exposure.</p>
+<h3>Geographical proximity and electricity supply</h3>
+<p>The fuel type linked to each data centre is based on its nearest matched power plant. Electricity supply, however, does not necessarily follow simple geographical proximity. A data centre may draw power from several sources through interconnected grids or through contracts with providers located elsewhere.</p>
+<p>The fuel distribution shown on the map is therefore better read as a geographical association between data centres and nearby energy infrastructure than as a record of their actual energy use. Assessing the emissions that can be directly attributed to individual facilities would require more detailed information on electricity procurement and grid connections.</p>
+<h3>Spatial Heterogeneity</h3>
+<p>A further limitation is the use of the same clustering parameters across a geographically varied country. An 8 km distance may cover a relatively large area in a dense urban setting, yet represent a much smaller area in a dispersed rural landscape. The practical meaning of proximity is not the same everywhere.</p>
+<p>Using a single national threshold makes the results easier to reproduce and compare, but it can also obscure regional differences in settlement patterns and infrastructure. Testing region-specific parameters would be one alternative, though it would add further analytical choices and make straightforward comparisons between regions more difficult.</p>
+<h3>The choice of a national benchmark</h3>
+<p>Comparing host communities with national demographic statistics offers a useful starting point, yet it does not account for the geographical variation that already exists across the United States. Data centres tend to cluster in particular metropolitan areas, where income, population density, and racial composition may differ from national averages for reasons that have little to do with the facilities themselves.</p>
+<p>It would be useful to extend the analysis by comparing host communities with non-host communities inside the same metropolitan area. That comparison could help separate broader regional demographic patterns from those more closely tied to the location of data centres.</p>
+</div></section>
+  
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 // ---- set this to the noise video's link to show it in the Noise zones tab
