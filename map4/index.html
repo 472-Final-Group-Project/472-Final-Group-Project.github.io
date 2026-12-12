@@ -95,6 +95,18 @@ footer{padding:26px 0 40px;font-size:15px;color:var(--mut)}
 <p id="actText"></p>
 <p class="def"><b>Why this way:</b> symbol <i>area</i> is proportional to capacity (the radius grows with its square root), because people judge area, not radius. A site ten times bigger looks ten times bigger rather than a hundred times. Sizes are capped so the few giant sites do not cover their neighbours.</p>
 <p class="k"><span id="capNote"></span> Fuel is that of the closest matched plant, not a confirmed supply contract. Symbols are capped in size for the very largest sites.</p>
+<h3>Distribution of data centre capacity</h3>
+<figure style="margin:20px 0;">
+<img src="Capcity.png" alt="Distribution of reported data centre capacity on a logarithmic scale" style="width:100%;height:auto;border-radius:6px;">
+<figcaption>Distribution of reported power capacity across 3,008 of the 4,399 facilities in the updated dataset.</figcaption>
+</figure>
+<p>The distribution of data centre capacity is highly uneven, with many relatively small facilities and a small number of exceptionally large ones. This distinction is important when interpreting spatial concentrations of data centres. A region with many facilities does not necessarily result in having a greater combined power capacity than a region with fewer but larger facilities. Counting sites and measuring their total capacity can therefore produce quite different representations of the same geographical distribution.</p>
+<h3>Geographical association with energy infrastructure</h3>
+<figure style="margin:20px 0;">
+<img src="Nearest.png" alt="Active data centres matched with nearby power plants by fuel type" style="width:100%;height:auto;border-radius:6px;">
+<figcaption>Fuel types of nearby power plants matched to active data centres. Values represent facility counts rather than actual electricity consumption.</figcaption>
+</figure>
+<p>Natural gas accounts for the largest number of power plant matches, followed by solar energy and oil. However, these figures represent the number of facilities rather than their electricity consumption. A small data centre and a much larger facility contribute equally to the graph, despite potentially exhibiting great difference in energy requirements. The results should therefore be interpreted as a geographical association with nearby energy infrastructure, rather than the actual energy mix of data centres.</p>
 </div>
 
 <div class="panel" data-s="alley">
@@ -183,6 +195,10 @@ Neighbour distance <b id="dbEps"></b> km and a minimum of <b id="dbMin"></b> sit
 <p id="expoText"></p>
 <p class="def"><b>Environmental justice</b> asks whether some groups carry a bigger share of environmental burdens than others. These numbers compare people inside the zones with the national average.</p>
 <p class="k">Screening estimate: circles are not a sound model of noise, and people are assumed evenly spread within each tract.</p>
+<figure style="margin:20px 0;">
+<img src="Noise.png" alt="Population and demographic characteristics within nested noise-buffer zones" style="width:100%;height:auto;border-radius:6px;">
+<figcaption>Estimated population, racial composition and household income within three nested screening zones around active data centres.</figcaption>
+</figure>
 <h3>Estimating population within the exposure zones</h3>
 <p>The earlier analysis identified communities by looking at the census tracts that contain data centres. The buffer approach works differently: it lets us count people who live outside those tract boundaries. Noise and other disturbances do not stop at census lines, so someone in a neighbouring tract can easily live closer to a facility than many people inside the host tract.</p>
 <p>Counting the population inside the buffers is not straightforward. Demographic numbers are only available for whole tracts, but the buffers often cover just part of a tract. We therefore use an area-weighted method: we assign a share of the tract's population based on how much of the tract the buffer covers.</p>
